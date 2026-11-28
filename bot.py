@@ -1,4 +1,4 @@
-import os, random, json, asyncio
+jiimport os, random, json, asyncio
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
@@ -217,5 +217,5 @@ app.add_handler(CommandHandler("cardlist", cardlist))
 app.add_handler(CommandHandler("mycards", mycards))
 app.add_handler(CommandHandler("deck", mycards))
 app.add_handler(CallbackQueryHandler(claim, pattern="claim"))
-app.post_init = post_init
+
 app.run_polling()
