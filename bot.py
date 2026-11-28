@@ -205,7 +205,12 @@ async def auto_drop_loop(app):
 async def post_init(app):
     asyncio.create_task(auto_drop_loop(app))
 
-app = ApplicationBuilder().token(TOKEN).build()
+app = (
+    ApplicationBuilder()
+    .token(TOKEN)
+    .post_init(post_init)
+    .build()
+)
 app.add_handler(CommandHandler("start", start))
 app.add_handler(CommandHandler("drop", drop))
 app.add_handler(CommandHandler("cardlist", cardlist))
