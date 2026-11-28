@@ -1,4 +1,4 @@
-jiimport os, random, json, asyncio
+import os, random, json, asyncio
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
