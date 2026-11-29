@@ -319,7 +319,6 @@ app.add_handler(CommandHandler("mycards", mycards))
 app.add_handler(CommandHandler("deck", mycards))
 app.add_handler(CallbackQueryHandler(claim, pattern="claim"))
 
-app.run_polling()
 app.add_handler(CommandHandler("profile", profile))
 app.add_handler(CommandHandler("balance", balance))
 app.add_handler(CommandHandler("daily", daily))
@@ -328,3 +327,5 @@ app.add_handler(CommandHandler("search", search))
 app.add_handler(CommandHandler("help", help_cmd))
 app.add_handler(CommandHandler("gift", gift))
 app.add_handler(CommandHandler("trade", trade))
+
+app.run_polling()
