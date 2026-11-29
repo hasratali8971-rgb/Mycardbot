@@ -170,8 +170,8 @@ keyboard = [
         [InlineKeyboardButton("👥 Join Group", url="https://t.me/aliillahi9")],
         [InlineKeyboardButton("❓ Help", callback_data="help")],
         [InlineKeyboardButton("🌐 Open App", web_app=WebAppInfo(url="https://hasratali.github.io/my-webapp/"))]
-    ]
-    reply_markup = InlineKeyboardMarkup(keyboard)
+]
+reply_markup = InlineKeyboardMarkup(keyboard)
 if os.path.exists("welcome.jpg"):
           await update.message.reply_photo(photo=open("welcome.jpg", "rb"), caption=text, reply_markup=reply_markup)
     else:
