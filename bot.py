@@ -1,4 +1,5 @@
 import os, random, json, asyncio
+asyncio.set_event_loop(asyncio.new_event_loop())
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
