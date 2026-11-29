@@ -43,7 +43,91 @@ if os.path.exists("data.json"):
 
 def save():
     json.dump(user_cards, open("data.json","w"))
+# ===== NEW COMMANDS =====
+import time
 
+# Coins ke liye alag file
+coins = {}
+if os.path.exists("coins.json"):
+    try:
+        coins = json.load(open("coins.json"))
+    except:
+        coins = {}
+
+def save_coins():
+    json.dump(coins, open("coins.json", "w"))
+
+def get_coins(uid):
+    return coins.get(str(uid), {}).get("coins", 0)
+
+def add_coins(uid, amount):
+    uid = str(uid)
+    if uid not in coins:
+        coins[uid] = {"coins": 0, "last_daily": 0}
+    coins[uid]["coins"] = coins[uid].get("coins", 0) + amount
+    save_coins()
+
+async def profile(update: Update, context):
+    user = update.effective_user
+    uid = str(user.id)
+    my_cards = user_cards.get(uid, [])
+    if isinstance(my_cards, dict):
+        my_cards = my_cards.get("cards", [])
+    await update.message.reply_text(f"👤 PROFILE\n\nName: {user.first_name}\nID: {user.id}\n🃏 Cards: {len(my_cards)}\n🪙 Coins: {get_coins(uid)}\n\n/deck - apne cards dekho")
+
+async def balance(update: Update, context):
+    uid = update.effective_user.id
+    await update.message.reply_text(f"🪙 BALANCE\n\nTere paas {get_coins(uid)} coins hai.\n/daily likh ke roz 100 coins le.")
+
+async def daily(update: Update, context):
+    uid = str(update.effective_user.id)
+    now = int(time.time())
+    if uid not in coins:
+        coins[uid] = {"coins": 0, "last_daily": 0}
+    last = coins[uid].get("last_daily", 0)
+    if now - last < 86400:
+        hrs = int((86400 - (now - last)) / 3600)
+        await update.message.reply_text(f"⏳ Daily pehle hi le liya hai!\n{hrs} ghante baad fir try kar.")
+        return
+    coins[uid]["coins"] = coins[uid].get("coins", 0) + 100
+    coins[uid]["last_daily"] = now
+    save_coins()
+    await update.message.reply_text("🎁 DAILY REWARD!\n\n+100 coins mil gaye!\nKal fir aana.")
+
+async def leaderboard(update: Update, context):
+    if not user_cards:
+        await update.message.reply_text("Abhi kisi ke paas card nahi hai.")
+        return
+    sorted_users = sorted(user_cards.items(), key=lambda x: len(x[1]) if isinstance(x[1], list) else 0, reverse=True)[:10]
+    text = "🏆 LEADERBOARD - Top Collectors\n\n"
+    for i, (uid, cards) in enumerate(sorted_users, 1):
+        count = len(cards) if isinstance(cards, list) else 0
+        text += f"{i}. User {uid} - {count} cards\n"
+    await update.message.reply_text(text)
+
+async def search(update: Update, context):
+    if not context.args:
+        await update.message.reply_text("Use: /search <naam>\nExample: /search Goku")
+        return
+    query = " ".join(context.args).lower()
+    cards = get_cards()
+    found = [c for c in cards if query in c.get("name", "").lower()]
+    if not found:
+        await update.message.reply_text(f"'{query}' naam ka card nahi mila.")
+        return
+    text = "🔍 SEARCH RESULT:\n\n"
+    for c in found:
+        text += f"• {c.get('name')} - {c.get('rarity')}\n"
+    await update.message.reply_text(text)
+
+async def help_cmd(update: Update, context):
+    await update.message.reply_text("✨ COMMANDS:\n\n/drop - Naya Card\n/claim - Card Claim Karo\n/deck - Apna Collection\n/cardlist - Saare Cards\n/profile - Apni Profile\n/balance - Coins Dekho\n/daily - Daily Reward\n/leaderboard - Top Users\n/search <naam> - Card Search\n/gift - Card Gift Karo\n/trade - Card Trade Karo")
+
+async def gift(update: Update, context):
+    await update.message.reply_text("🎁 GIFT\n\nKisi ko gift dene ke liye uske message pe reply karke likho:\n/gift\n\nYe feature jaldi hi full on hoga, abhi /deck se apne cards dekho.")
+
+async def trade(update: Update, context):
+    await update.message.reply_text("🔄 TRADE\n\nTrade karne ke liye:\n1. Group me apna card batao\n2. Dusra banda haan bole to dono /gift karo\n\nJaldi hi auto-trade system aa jayega!")
 # ========== WELCOME MSG ==========
 async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     name = update.effective_user.first_name
@@ -236,3 +320,11 @@ app.add_handler(CommandHandler("deck", mycards))
 app.add_handler(CallbackQueryHandler(claim, pattern="claim"))
 
 app.run_polling()
+app.add_handler(CommandHandler("profile", profile))
+app.add_handler(CommandHandler("balance", balance))
+app.add_handler(CommandHandler("daily", daily))
+app.add_handler(CommandHandler("leaderboard", leaderboard))
+app.add_handler(CommandHandler("search", search))
+app.add_handler(CommandHandler("help", help_cmd))
+app.add_handler(CommandHandler("gift", gift))
+app.add_handler(CommandHandler("trade", trade))
