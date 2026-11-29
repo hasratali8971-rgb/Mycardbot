@@ -165,17 +165,17 @@ English: Every day one card will auto-drop in group!
 💬 SUPPORT:- @Saifsheikh68
 
 Ab der kis baat ki? /drop likh aur apna pehla card claim kar! 🎉"""
-keyboard = [
-        [InlineKeyboardButton("➕ Add Group", url="https://t.me/My_card_ai_555_bot?startgroup=true")],
-        [InlineKeyboardButton("👥 Join Group", url="https://t.me/aliillahi9")],
-        [InlineKeyboardButton("❓ Help", callback_data="help")],
-        [InlineKeyboardButton("🌐 Open App", web_app=WebAppInfo(url="https://hasratali.github.io/my-webapp/"))]
-]
-reply_markup = InlineKeyboardMarkup(keyboard)
-if os.path.exists("welcome.jpg"):
-        await update.message.reply_photo(photo=open("welcome.jpg", "rb"), caption=text, reply_markup=reply_markup)
-else:
-        await update.message.reply_text(text, reply_markup=reply_markup)
+    keyboard = [
+            [InlineKeyboardButton("➕ Add Group", url="https://t.me/My_card_ai_555_bot?startgroup=true")],
+            [InlineKeyboardButton("👥 Join Group", url="https://t.me/aliillahi9")],
+            [InlineKeyboardButton("❓ Help", callback_data="help")],
+            [InlineKeyboardButton("🌐 Open App", web_app=WebAppInfo(url="https://hasratali.github.io/my-webapp/"))]
+    ]
+    reply_markup = InlineKeyboardMarkup(keyboard)
+    if os.path.exists("welcome.jpg"):
+            await update.message.reply_photo(photo=open("welcome.jpg", "rb"), caption=text, reply_markup=reply_markup)
+    else:
+            await update.message.reply_text(text, reply_markup=reply_markup)
 
 # ========== DROP ==========
 async def drop_card(chat_id, context, title="🎴 NEW DROP!"):
