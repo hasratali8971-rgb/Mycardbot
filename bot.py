@@ -173,8 +173,8 @@ keyboard = [
 ]
 reply_markup = InlineKeyboardMarkup(keyboard)
 if os.path.exists("welcome.jpg"):
-          await update.message.reply_photo(photo=open("welcome.jpg", "rb"), caption=text, reply_markup=reply_markup)
-    else:
+        await update.message.reply_photo(photo=open("welcome.jpg", "rb"), caption=text, reply_markup=reply_markup)
+else:
         await update.message.reply_text(text, reply_markup=reply_markup)
 
 # ========== DROP ==========
