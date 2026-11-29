@@ -1,6 +1,6 @@
 import os, random, json, asyncio
 asyncio.set_event_loop(asyncio.new_event_loop())
-from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
+from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup, WebAppInfo
 from telegram.ext import ApplicationBuilder, CommandHandler, CallbackQueryHandler, ContextTypes
 
 TOKEN = "9061190657:AAEXgZc89XTpQnMnX3LjrYauFLClrAdcZxE"
