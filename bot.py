@@ -166,10 +166,10 @@ English: Every day one card will auto-drop in group!
 
 Ab der kis baat ki? /drop likh aur apna pehla card claim kar! 🎉"""
 
-    if os.path.exists("welcome.jpg"):
-        await update.message.reply_photo(photo=open("welcome.jpg","rb"), caption=text)
+        if os.path.exists("welcome.jpg"):
+          await update.message.reply_photo(photo=open("welcome.jpg", "rb"), caption=text, reply_markup=reply_markup)
     else:
-        await update.message.reply_text(text)
+        await update.message.reply_text(text, reply_markup=reply_markup)
 
 # ========== DROP ==========
 async def drop_card(chat_id, context, title="🎴 NEW DROP!"):
