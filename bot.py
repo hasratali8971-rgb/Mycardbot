@@ -303,11 +303,11 @@ async def mycards(update: Update, context: ContextTypes.DEFAULT_TYPE):
 # ========== AUTO DROP ==========
 async def auto_drop_loop(app):
     while True:
-        await asyncio.sleep(86400)
         try:
-            await drop_card(GROUP_ID, app.bot, "🎴 AUTO DROP!")
+            await drop_card(GROUP_ID, app.bot)
         except Exception as e:
             print(e)
+        await asyncio.sleep(43200)
 
 async def post_init(app):
     asyncio.create_task(auto_drop_loop(app))
